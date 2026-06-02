@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOTOLAB | Professional Camera Store</title>
+    <style>
+        /* --- PROFESSIONAL CSS SECTION --- */
+        :root {
+            --primary: #e63946;
+            --accent: #ff4d5a;
+            --dark: #050505;
+            --grey-dark: #121212;
+            --grey-light: #1e1e1e;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation - Professional Glass Effect */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+
+        .nav-links li:hover {
+            color: var(--text-main);
+        }
+
+        .cart-trigger {
+            color: var(--primary) !important;
+            font-weight: 700 !important;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            padding: 60px 8%;
+            min-height: 90vh;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section - High End Look */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 9px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Product Controls */
+        .controls {
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 15px 20px;
+            background: var(--grey-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            background: var(--grey-light);
+        }
+
+        /* Professional Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .card {
+            background: var(--grey-dark);
+            width: 350px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100%;
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            min-height: 55px;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 12px;
+            min-height: 45px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .card .btn {
+            width: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 57, 70, 0.4);
+        }
+
+
+        /* Comparison Section */
+        #comparison-area {
+            margin-top: 80px;
+            background: var(--grey-dark);
+            padding: 40px;
+            border-radius: 24px;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .comp-table th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .comp-table th,
+        .comp-table td {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            text-align: left;
+        }
+
+        /* Cart Sidebar Modern */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: rgba(18, 18, 18, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            transition: var(--transition);
+            padding: 40px;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Contact Details */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Detail Page */
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .detail-img img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .detail-info h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-container,
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+            }
+        }
+
+
+
+        /* --- Enhanced Footer CSS --- */
+        footer {
+            background: #0a0a0a;
+            padding: 80px 8% 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .newsletter-form input {
+            padding: 10px 15px;
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+
+        /* Wishlist Heart */
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .wishlist-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Auth Page */
+        .auth-box {
+            max-width: 500px;
+            margin: auto;
+            background: var(--grey-dark);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Refund Policy */
+        .policy-box {
+            background: var(--grey-dark);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            line-height: 1.8;
+        }
+
+
+        /* CHECKOUT PAGE */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .checkout-box {
+            background: var(--grey-dark);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkout-summary {
+            background: var(--grey-dark);
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 120px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #1a1a1a;
+            padding: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .payment-option:hover {
+            border-color: rgba(230, 57, 70, 0.4);
+            background: #222;
+        }
+
+        .checkout-inputs {
+            display: grid;
+            gap: 20px;
+        }
+
+        .checkout-double {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkout-type {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkout-total-box {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .checkout-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--text-dim);
+        }
+
+        .checkout-final {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        @media(max-width:900px) {
+
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                position: relative;
+                top: 0;
+            }
+
+            .checkout-double {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* -- RESPONSIVE PROFESSIONAL FIX --> */
+        /* <style> */
+
+        /* =========================
+   GLOBAL RESPONSIVE FIXES
+========================= */
+
+        * {
+            max-width: 100%;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        iframe {
+            width: 100%;
+        }
+
+        /* =========================
+   NAVBAR RESPONSIVE
+========================= */
+
+        @media(max-width:992px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                display: flex !important;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .nav-links li {
+                font-size: 12px;
+            }
+
+            .logo {
+                justify-content: center;
+                text-align: center;
+            }
+
+        }
+
+        /* =========================
+   HERO SECTION
+========================= */
+
+        @media(max-width:768px) {
+
+            .hero {
+                height: auto;
+                padding: 120px 20px;
+                border-radius: 0 0 25px 25px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem !important;
+                line-height: 1.1;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .hero .btn {
+                width: 100%;
+            }
+
+        }
+
+        /* =========================
+   GRID RESPONSIVE
+========================= */
+
+        @media(max-width:992px) {
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* =========================
+   DETAIL / CONTACT
+========================= */
+
+        @media(max-width:900px) {
+
+            .contact-container,
+            .detail-container {
+                grid-template-columns: 1fr !important;
+                gap: 30px;
+            }
+
+        }
+
+        /* =========================
+   CHECKOUT RESPONSIVE
+========================= */
+
+        @media(max-width:900px) {
+
+            #checkout-page>div {
+                grid-template-columns: 1fr !important;
+            }
+
+            .checkout-summary {
+                position: relative !important;
+                top: 0 !important;
+            }
+
+        }
+
+        /* =========================
+   FOOTER RESPONSIVE
+========================= */
+
+        @media(max-width:900px) {
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+        }
+
+        /* =========================
+   CART SIDEBAR
+========================= */
+
+        @media(max-width:768px) {
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+                padding: 25px;
+            }
+
+        }
+
+        /* =========================
+   TABLE RESPONSIVE
+========================= */
+
+        @media(max-width:768px) {
+
+            .comp-table {
+                min-width: 600px;
+            }
+
+        }
+
+        /* =========================
+   BUTTONS MOBILE
+========================= */
+
+        @media(max-width:600px) {
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .checkout-double {
+                grid-template-columns: 1fr !important;
+            }
+
+        }
+
+        /* =========================
+   SMALL DEVICES
+========================= */
+
+        @media(max-width:480px) {
+
+            .hero h1 {
+                font-size: 2rem !important;
+            }
+
+            .detail-info h2 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card img {
+                height: 220px;
+                object-fit: cover;
+            }
+
+            .policy-box,
+            .auth-box {
+                padding: 25px;
+            }
+
+        }
+
+        /* =========================
+   NEWSLETTER POPUP
+========================= */
+
+        @media(max-width:600px) {
+
+            #newsletter-popup {
+                left: 15px !important;
+                right: 15px !important;
+                width: auto !important;
+                bottom: 15px !important;
+                padding: 25px !important;
+            }
+
+        }
+
+        /* =========================
+   PROFESSIONAL HOVER FIXES
+========================= */
+
+        .card,
+        .btn,
+        .wishlist-btn,
+        .nav-links li,
+        .social-links a {
+            transition: all .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+   SCROLLBAR DESIGN
+========================= */
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* =========================
+   PROFESSIONAL ANIMATIONS
+========================= */
+
+        .page {
+            animation: fadeIn .5s ease;
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <!-- NAV LINKS KE ANDAR YE ADD KRO -->
+
+        <div class="logo" style="display:flex; align-items:center; gap:10px;">
+            <img src="./ChatGPT_Image_May_14__2026__09_48_24_AM-removebg-preview.png" style="height:45px;">
+            <span style="font-size:26px; font-weight:800;">
+                FOTO<span style="color:var(--primary)">LAB</span>
+                <ul class="nav-links">
+                    <li onclick="showPage('home')">Home</li>
+                    <li onclick="showPage('products-page')">Store</li>
+
+                    <!-- NEW -->
+                    <li onclick="showPage('wishlist-page')">
+                        Wishlist (<span id="wishlist-count">0</span>)
+                    </li>
+
+                    <li onclick="showPage('refund-page')">Returns</li>
+
+                    <!-- NEW -->
+                    <li onclick="showPage('auth-page')">Login / Signup</li>
+
+                    <li onclick="showPage('contact')">Find Us</li>
+                    <li onclick="toggleCart()" class="cart-trigger">
+                        Cart (<span id="cart-count">0</span>)
+                    </li>
+                    <li onclick="showPage('checkout-page')">Checkout</li>
+
+
+            </span>
+        </div>
+        </ul>
+
+    </nav>
+
+
+    <!-- TOP MARKETING BAR -->
+    <div id="promo-bar" style="
+background:linear-gradient(90deg,var(--primary),#ff6b6b);
+padding:12px 20px;
+text-align:center;
+font-size:14px;
+font-weight:600;
+letter-spacing:1px;
+position:relative;
+">
+
+        🔥 SUMMER SALE — USE CODE
+        <span style="
+    background:black;
+    padding:6px 12px;
+    border-radius:30px;
+    margin:0 8px;
+    display:inline-block;
+">
+            FOTO10
+        </span>
+
+        FOR EXTRA 10% OFF
+
+        <button onclick="closePromoBar()" style="
+    position:absolute;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+">
+            ✕
+        </button>
+
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <h2 style="margin-bottom: 30px; font-size: 2rem;">Your Bag.</h2>
+        <div id="cart-items"></div>
+        <div style="margin-top: 40px;">
+            <div style="display:flex; justify-content: space-between; margin-bottom: 20px;">
+                <span style="color: var(--text-dim)">Total Amount</span>
+                <span style="font-size: 1.5rem; font-weight: 800;">$<span id="cart-total">0</span></span>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="alert('Proceeding to Secure Checkout...')">Checkout
+                Now</button>
+            <button class="btn"
+                style="width: 100%; background: transparent; border: 1px solid #444; margin-top: 15px; box-shadow: none;"
+                onclick="toggleCart()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- HOME PAGE - UPDATED CONTENT ONLY -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>CAPTURE QUALITY.</h1>
+            <p>Elevate your visual storytelling with our curated collection of professional-grade imaging tools.</p>
+            <button class="btn" onclick="showPage('products-page')">Explore Collection</button>
+            <div style="
+    margin-top:25px;
+    background:rgba(255,255,255,0.08);
+    padding:15px 25px;
+    border-radius:50px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.08);
+    display:inline-block;
+">
+                🎁 FREE SHIPPING on all orders above $999
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 60px 0; text-align: center;">
+            <div
+                style="background: var(--grey-dark); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                <h2 style="color: var(--primary); font-size: 2.5rem;">15k+</h2>
+                <p style="color: var(--text-dim); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">
+                    Global Clients</p>
+            </div>
+            <div
+                style="background: var(--grey-dark); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                <h2 style="color: var(--primary); font-size: 2.5rem;">24/7</h2>
+                <p style="color: var(--text-dim); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">
+                    Expert Support</p>
+            </div>
+            <div
+                style="background: var(--grey-dark); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                <h2 style="color: var(--primary); font-size: 2.5rem;">100%</h2>
+                <p style="color: var(--text-dim); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">
+                    Genuine Gear</p>
+            </div>
+        </div>
+
+        <!-- Featured Categories Section -->
+        <div style="margin-top: 100px;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;">OUR SPECIALIZATIONS</h2>
+            <div class="grid">
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="showPage('products-page')">
+                    <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500"
+                        style="height: 150px;">
+                    <h3>CINEMA RIGS</h3>
+                    <p>High-end cinema cameras for film production.</p>
+                </div>
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="showPage('products-page')">
+                    <img src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=500"
+                        style="height: 150px;">
+                    <h3>OPTICS</h3>
+                    <p>Sharpest glass for every mount and system.</p>
+                </div>
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="showPage('products-page')">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=500"
+                        style="height: 150px;">
+                    <h3>STUDIO</h3>
+                    <p>Lighting solutions for professional creators.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Trust Section -->
+        <div
+            style="margin-top: 100px; padding: 60px; background: linear-gradient(45deg, #121212, #1e1e1e); border-radius: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+            <div>
+                <h2 style="font-size: 2.8rem; line-height: 1.1; margin-bottom: 20px;">WHY PROFESSIONALS <br><span
+                        style="color: var(--primary);">CHOOSE FOTOLAB</span></h2>
+                <ul style="list-style: none; color: var(--text-dim);">
+                    <li style="margin-bottom: 15px;">✓ Authorized Dealer for Canon, Sony & Rode</li>
+                    <li style="margin-bottom: 15px;">✓ International Warranty on all Electronic Gear</li>
+                    <li style="margin-bottom: 15px;">✓ Free Sensor Cleaning for Lifetime Members</li>
+                    <li style="margin-bottom: 15px;">✓ Next-Day Express Shipping Worldwide</li>
+                </ul>
+            </div>
+            <div style="text-align: center;">
+                <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600"
+                    style="width: 100%; border-radius: 20px; filter: grayscale(0.5);">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS PAGE -->
+    <section id="products-page" class="page">
+        <div class="controls">
+            <input type="text" id="search" placeholder="Search for gear..." onkeyup="filterItems()" style="flex: 2;">
+
+            <!-- BRAND FILTER ADDED HERE -->
+            <select id="brandFilter" onchange="filterItems()" style="flex: 1;">
+                <option value="all">All Brands</option>
+                <option value="Canon">Canon</option>
+                <option value="Sony">Sony</option>
+                <option value="Rode">Rode</option>
+                <option value="DJI">DJI</option>
+                <option value="Fujifilm">Fujifilm</option>
+                <option value="Godox">Godox</option>
+                <option value="Nikon">Nikon</option>
+            </select>
+
+            <select id="categoryFilter" onchange="filterItems()" style="flex: 1;">
+                <option value="all">All Categories</option>
+                <option value="Cameras">Cameras</option>
+                <option value="Camera lenses">Camera Lenses</option>
+                <option value="Pro audio">Pro Audio</option>
+
+                <option value="Tripods ">Tripods </option>
+                <option value="Lighting ">Lighting </option>
+
+
+            </select>
+        </div>
+
+        <div id="product-grid" class="grid"></div>
+
+        <!-- COMPARISON AREA -->
+        <div id="comparison-area">
+            <h2 style="font-size: 2rem; margin-bottom: 10px;">Gear Comparison</h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">Direct technical specifications comparison.</p>
+            <div style="overflow-x: auto;">
+                <table class="comp-table">
+                    <thead>
+                        <tr id="comp-header"></tr>
+                    </thead>
+                    <tbody id="comp-body"></tbody>
+                </table>
+            </div>
+            <button class="btn" style="background: #333; margin-top: 30px;" onclick="clearComparison()">Reset
+                Table</button>
+        </div>
+    </section>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <section id="detail-page" class="page">
+        <button class="btn" onclick="showPage('products-page')"
+            style="margin-bottom: 40px; background: #222; box-shadow: none;">← Back to Collection</button>
+        <div id="detail-content" class="detail-container"></div>
+    </section>
+    <section id="checkout-page" class="page">
+
+        <h1 style="font-size:3rem; margin-bottom:15px;">
+            SECURE CHECKOUT
+        </h1>
+
+        <p style="color:var(--text-dim); margin-bottom:40px;">
+            Complete your purchase securely with guest checkout or account login.
+        </p>
+
+        <div style="
+            display:grid;
+            grid-template-columns:1.2fr 0.8fr;
+            gap:40px;
+            align-items:start;
+        ">
+
+            <!-- LEFT SIDE -->
+            <div style="
+                background:var(--grey-dark);
+                padding:40px;
+                border-radius:25px;
+                border:1px solid rgba(255,255,255,0.05);
+            ">
+
+                <!-- Checkout Type -->
+                <div style="margin-bottom:35px;">
+
+                    <h2 style="margin-bottom:20px;">
+                        Checkout Options
+                    </h2>
+
+                    <div style="display:flex; gap:15px; flex-wrap:wrap;">
+
+                        <button class="btn" style="flex:1;" onclick="selectCheckout('guest')" id="guestBtn">
+                            Guest Checkout
+                        </button>
+
+                        <button class="btn" style="
+                                flex:1;
+                                background:#222;
+                                box-shadow:none;
+                            " onclick="selectCheckout('account')" id="accountBtn">
+                            Login & Checkout
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM -->
+                <div style="display:grid; gap:20px;">
+
+                    <input type="text" placeholder="Full Name">
+
+                    <input type="email" placeholder="Email Address">
+
+                    <input type="tel" placeholder="Phone Number">
+
+                    <input type="text" placeholder="Shipping Address">
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+
+                        <input type="text" placeholder="City">
+
+                        <input type="text" placeholder="Postal Code">
+
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT METHODS -->
+                <div style="margin-top:40px;">
+
+                    <h2 style="margin-bottom:20px;">
+                        Payment Method
+                    </h2>
+
+                    <div style="
+                        display:grid;
+                        gap:15px;
+                    ">
+
+                        <!-- COD -->
+                        <label style="
+                            display:flex;
+                            align-items:center;
+                            gap:15px;
+                            background:#1a1a1a;
+                            padding:18px;
+                            border-radius:15px;
+                            cursor:pointer;
+                            border:1px solid rgba(255,255,255,0.05);
+                        ">
+                            <input type="radio" name="payment" checked>
+                            <span>Cash on Delivery (COD)</span>
+                        </label>
+
+                        <!-- CARD -->
+                        <label style="
+                            display:flex;
+                            align-items:center;
+                            gap:15px;
+                            background:#1a1a1a;
+                            padding:18px;
+                            border-radius:15px;
+                            cursor:pointer;
+                            border:1px solid rgba(255,255,255,0.05);
+                        ">
+                            <input type="radio" name="payment">
+                            <span>Credit / Debit Card</span>
+                        </label>
+
+                        <!-- PAYPAL -->
+                        <label style="
+                            display:flex;
+                            align-items:center;
+                            gap:15px;
+                            background:#1a1a1a;
+                            padding:18px;
+                            border-radius:15px;
+                            cursor:pointer;
+                            border:1px solid rgba(255,255,255,0.05);
+                        ">
+                            <input type="radio" name="payment">
+                            <span>PayPal</span>
+                        </label>
+
+                        <!-- APPLE PAY -->
+                        <label style="
+                            display:flex;
+                            align-items:center;
+                            gap:15px;
+                            background:#1a1a1a;
+                            padding:18px;
+                            border-radius:15px;
+                            cursor:pointer;
+                            border:1px solid rgba(255,255,255,0.05);
+                        ">
+                            <input type="radio" name="payment">
+                            <span>Apple Pay</span>
+                        </label>
+
+                        <!-- GOOGLE PAY -->
+                        <label style="
+                            display:flex;
+                            align-items:center;
+                            gap:15px;
+                            background:#1a1a1a;
+                            padding:18px;
+                            border-radius:15px;
+                            cursor:pointer;
+                            border:1px solid rgba(255,255,255,0.05);
+                        ">
+                            <input type="radio" name="payment">
+                            <span>Google Pay</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- PLACE ORDER -->
+                <button class="btn" style="
+                        width:100%;
+                        margin-top:40px;
+                        padding:18px;
+                        font-size:14px;
+                    " onclick="placeOrder()">
+                    PLACE SECURE ORDER
+                </button>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div style="
+                background:var(--grey-dark);
+                padding:35px;
+                border-radius:25px;
+                border:1px solid rgba(255,255,255,0.05);
+                position:sticky;
+                top:120px;
+            ">
+
+                <h2 style="margin-bottom:25px;">
+                    Order Summary
+                </h2>
+
+                <div id="checkout-items"></div>
+
+                <div style="
+                    margin-top:25px;
+                    padding-top:20px;
+                    border-top:1px solid rgba(255,255,255,0.08);
+                ">
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                        margin-bottom:15px;
+                        color:var(--text-dim);
+                    ">
+                        <span>Subtotal</span>
+                        <span>$<span id="checkout-subtotal">0</span></span>
+                    </div>
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                        margin-bottom:15px;
+                        color:var(--text-dim);
+                    ">
+                        <span>Shipping</span>
+                        <span>FREE</span>
+                    </div>
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                        font-size:1.3rem;
+                        font-weight:800;
+                    ">
+                        <span>Total</span>
+                        <span>$<span id="checkout-total">0</span></span>
+
+
+
+                        <!-- PROMO CODE -->
+                        <div style="
+margin-bottom:25px;
+display:flex;
+gap:10px;
+">
+                            <input type="text" id="promo-input" placeholder="Promo Code" style="flex:1;">
+
+                            <button class="btn" style="
+        padding:12px 18px;
+        font-size:11px;
+    " onclick="applyPromoCode()">
+                                APPLY
+                            </button>
+                        </div>
+
+                        <p id="promo-message" style="
+color:var(--primary);
+font-size:13px;
+margin-bottom:20px;
+"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AUTH PAGE -->
+    <section id="auth-page" class="page">
+
+        <div class="auth-box">
+
+            <h1 style="font-size:2.8rem; margin-bottom:10px;">
+                LOGIN / SIGNUP
+            </h1>
+
+            <p style="color:var(--text-dim); margin-bottom:35px;">
+                Access your account securely.
+            </p>
+
+            <div style="display:grid; gap:20px;">
+
+                <input type="text" placeholder="Full Name">
+
+                <input type="email" placeholder="Email Address">
+
+                <input type="password" placeholder="Password">
+
+                <button class="btn">
+                    Continue Securely
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Apne Checkout section ke end me ye check karein -->
+    </section>
+
+    <!-- Wishlist section jo aapne banaya hua hai -->
+    <section id="wishlist-page" class="page">
+        <h1>YOUR FAVORITES</h1>
+        <div id="wishlist-grid" class="grid"></div>
+    </section>
+
+    </section>
+
+    <!-- RETURN POLICY PAGE -->
+    <section id="refund-page" class="page">
+
+        <div class="policy-box">
+
+            <h1 style="font-size:3rem; margin-bottom:25px;">
+                RETURNS & REFUND POLICY
+            </h1>
+
+            <p style="color:var(--text-dim); margin-bottom:25px;">
+                We stand behind the quality of every product sold at FOTOLAB.
+            </p>
+
+            <h3 style="margin-bottom:10px;">7-Day Returns</h3>
+            <p style="margin-bottom:25px;">
+                Customers may request a return within 7 days of delivery.
+                Products must remain unused and in original packaging.
+            </p>
+
+            <h3 style="margin-bottom:10px;">Refund Processing</h3>
+            <p style="margin-bottom:25px;">
+                Approved refunds are processed within 5–7 business days
+                through the original payment method.
+            </p>
+
+            <h3 style="margin-bottom:10px;">Non-Returnable Items</h3>
+            <p style="margin-bottom:25px;">
+                Opened software, damaged products caused by misuse,
+                and customized orders are non-refundable.
+            </p>
+
+            <h3 style="margin-bottom:10px;">Need Help?</h3>
+            <p>
+                Contact our support team anytime for return assistance.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+
+
+
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page">
+        <div class="contact-container">
+            <div>
+                <h2 style="font-size: 3rem; line-height: 1; margin-bottom: 20px;">Talk to a Specialist.</h2>
+                <p style="color: var(--text-dim); margin-bottom: 40px;">Our expert photographers are ready to help you
+                    choose the right gear for your next masterpiece.</p>
+
+                <form class="contact-form"
+                    onsubmit="event.preventDefault(); alert('Inquiry Sent. We will contact you shortly.'); this.reset();">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea rows="5" placeholder="Tell us about your requirements..."></textarea>
+                    <button class="btn">Send Inquiry</button>
+                </form>
+
+                <div style="margin-top: 50px; background: var(--grey-dark); padding: 30px; border-radius: 20px;">
+                    <h3 style="margin-bottom: 10px;">Visit Our Studio</h3>
+                    <p id="geo-status" style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 20px;">Precision
+                        location services available...</p>
+                    <button class="btn" style="background: #444; font-size: 11px; padding: 10px 20px;"
+                        onclick="getLocation()">Pin My Location</button>
+                </div>
+            </div>
+
+            <div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.3!2d67.05!3d24.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33ee22709f743%3A0xc09534606f74366e!2sAptech!5e0!3m2!1sen!2s!4v1714750000000"
+                    width="100%" height="650"
+                    style="border:0; border-radius: 30px; filter: grayscale(1) invert(1) contrast(0.8);"
+                    allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+
+
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <!-- Brand Info -->
+            <div class="footer-column">
+                <div class="logo" style="margin-bottom: 20px;">FOTO<span>LAB</span></div>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">
+                    Providing world-class imaging solutions since 2010. We specialize in high-end cinema gear and
+                    professional photography equipment.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>SHOP</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('products-page')">Cameras</a></li>
+                    <li><a href="#" onclick="showPage('products-page')">Lenses</a></li>
+                    <li><a href="#" onclick="showPage('products-page')">Audio Gear</a></li>
+                    <li><a href="#" onclick="showPage('products-page')">Studio Lighting</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-column">
+                <h3>SUPPORT</h3>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Center</a></li>
+                    <li><a href="#">Gear Insurance</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact Expert</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-column">
+                <h3>NEWSLETTER</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Subscribe for exclusive gear drops and
+                    photography tips.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!'); this.reset();">
+                    <input type="email" placeholder="Email Address" required>
+                    <button class="btn" style="padding: 10px 20px; font-size: 10px;">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SOCIAL MEDIA SECTION -->
+        <section style="
+padding:80px 8%;
+text-align:center;
+">
+
+            <h2 style="
+    font-size:2.8rem;
+    margin-bottom:15px;
+">
+                FOLLOW FOTOLAB
+            </h2>
+
+            <p style="
+    color:var(--text-dim);
+    margin-bottom:40px;
+">
+                Join our creative community worldwide.
+            </p>
+
+            <div style="
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+">
+
+                <a href="#" style="
+        background:#111;
+        padding:18px 35px;
+        border-radius:60px;
+        text-decoration:none;
+        color:white;
+        border:1px solid rgba(255,255,255,0.08);
+        transition:var(--transition);
+    ">
+                    INSTAGRAM
+                </a>
+
+                <a href="#" style="
+        background:#111;
+        padding:18px 35px;
+        border-radius:60px;
+        text-decoration:none;
+        color:white;
+        border:1px solid rgba(255,255,255,0.08);
+        transition:var(--transition);
+    ">
+                    YOUTUBE
+                </a>
+
+                <a href="#" style="
+        background:#111;
+        padding:18px 35px;
+        border-radius:60px;
+        text-decoration:none;
+        color:white;
+        border:1px solid rgba(255,255,255,0.08);
+        transition:var(--transition);
+    ">
+                    TIKTOK
+                </a>
+
+                <a href="#" style="
+        background:#111;
+        padding:18px 35px;
+        border-radius:60px;
+        text-decoration:none;
+        color:white;
+        border:1px solid rgba(255,255,255,0.08);
+        transition:var(--transition);
+    ">
+                    FACEBOOK
+                </a>
+
+            </div>
+
+        </section>
+
+        <div class="footer-bottom">
+            <div>
+                &copy; 2026 FOTOLAB LUXURY IMAGING. Built for Professionals.
+            </div>
+            <div class="social-links">
+                <a href="#">INSTAGRAM</a>
+                <a href="#">YOUTUBE</a>
+                <a href="#">TWITTER</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        /* --- Updated Data with Categories & Brands --- */
+        /* --- FINAL INTEGRATED JAVASCRIPT --- */
+
+        // 1. Data Store (Ensuring categories match your HTML)
+
+        const data = [
+            // --- CANON PRODUCTS ---
+            { id: 1, name: "Canon EOS R5", brand: "Canon", category: "Cameras", oldPrice: 4299, price: 3899, desc: "8K Video, 45MP sensor.", img: "https://images.pexels.com/photos/9703184/pexels-photo-9703184.jpeg" },
+            { id: 9, name: "Canon EOS R7", brand: "Canon", category: "Cameras", oldPrice: 5000, price: 3000, desc: "8K Video, 45MP sensor.", img: "https://avatars.mds.yandex.net/i?id=65b3c4654f751369fd96893229ddc12341621541-8253350-images-thumbs&n=13" },
+            { id: 5, name: "Canon EOS R6 II", brand: "Canon", category: "Cameras", oldPrice: 2899, price: 2499, desc: "Fast action mirrorless.", img: "https://images.pexels.com/photos/26292000/pexels-photo-26292000.jpeg" },
+
+            { id: 32, name: "Canon RF 50mm f/1.8", brand: "Canon", category: "Camera lenses", oldPrice: 220, price: 179, desc: "The nifty fifty.", img: "https://avatars.mds.yandex.net/i?id=f9ae26ece26fa2a19536ec0f65e2f2bae438b5ad-5667262-images-thumbs&n=13" },
+            { id: 34, name: "Canon ZF 50mm f/1.8", brand: "Canon", category: "Camera lenses", oldPrice: 240, price: 180, desc: "The nifty fifty.", img: "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=500" },
+            { id: 35, name: "Canon RF 24-70mm L", brand: "Canon", category: "Camera lenses", oldPrice: 2399, price: 2099, desc: "Pro zoom lens.", img: "https://avatars.mds.yandex.net/i?id=5a334c34980695a71cee4de2eea6e44fcc1f034f-5869158-images-thumbs&n=13" },
+
+            { id: 43, name: "Canon DM-E1D Mic", brand: "Canon", category: "Pro audio", oldPrice: 350, price: 299, desc: "Digital directional mic.", img: "https://avatars.mds.yandex.net/i?id=0074fb0f5f2c95e9f4b19c950f4b79dc28ee79cb-5219096-images-thumbs&n=13" },
+            { id: 50, name: "Canon Speedlite 430EX", brand: "Canon", category: "Lighting & Studio", oldPrice: 299, price: 249, desc: "External flash light.", img: "https://asia.canon/media/migration/shared/live/products/EN/speedlight-430ex-iiirt-b1.png" },
+
+            // --- OTHER PRODUCTS ---
+            { id: 2, name: "Sony A7 IV", brand: "Sony", category: "Cameras", oldPrice: 2799, price: 2499, desc: "The perfect hybrid camera.", img: "https://images.unsplash.com/photo-1516724562728-afc824a36e84?w=500" },
+            { id: 7, name: "Sony A8 IV", brand: "Sony", category: "Cameras", oldPrice: 2000, price: 1000, desc: "The perfect hybrid camera.", img: "https://avatars.mds.yandex.net/i?id=bb973a23b060ad481b16cfc6894a575868df583c-5227781-images-thumbs&n=13" },
+
+            { id: 3, name: "Nikon Z9", brand: "Nikon", category: "Cameras", oldPrice: 5999, price: 5499, desc: "Flagship professional camera.", img: "https://avatars.mds.yandex.net/i?id=370ded172db37d1c9383942b80fe7bf99e014528-5887056-images-thumbs&n=13" },
+            { id: 4, name: "Sony A1", brand: "Sony", category: "Cameras", oldPrice: 6999, price: 6499, desc: "50MP at 30fps monster.", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" },
+            { id: 6, name: "Fujifilm X-T5", brand: "Fujifilm", category: "Cameras", oldPrice: 1899, price: 1699, desc: "Classic dials, 40MP sensor.", img: "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?w=500" },
+            { id: 7, name: "DJI Mavic 3 Pro", brand: "DJI", category: "Cameras", oldPrice: 2499, price: 2199, desc: "Flagship triple-camera drone.", img: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=500" },
+
+            { id: 33, name: "Sony FE 24-70mm GM", brand: "Sony", category: "Camera lenses", oldPrice: 2199, price: 1899, desc: "Versatile zoom lens.", img: "https://avatars.mds.yandex.net/i?id=81851ae384068a13f870a887b19eee9ad425af79-5559510-images-thumbs&n=13" },
+            { id: 39, name: "Nikon G 14-24mm", brand: "Nikon", category: "Camera lenses", oldPrice: 2499, price: 2100, desc: "Ultra-wide landscape lens.", img: "https://avatars.mds.yandex.net/i?id=3284502b12c0fb35e28f82713f0749317c688607-5162927-images-thumbs&n=13" },
+            { id: 34, name: "Nikon Z 14-24mm", brand: "Nikon", category: "Camera lenses", oldPrice: 2499, price: 2100, desc: "Ultra-wide landscape lens.", img: "https://avatars.mds.yandex.net/i?id=1e9d9cc04f47f436974da42fb9094c3b59050f76-7011746-images-thumbs&n=13" },
+            { id: 34, name: "Nikon Y 14-24mm", brand: "Nikon", category: "Camera lenses", oldPrice: 2499, price: 2100, desc: "Ultra-wide landscape lens.", img: "https://avatars.mds.yandex.net/i?id=cfd8a948a6dfb5846a347bb41542ca5e06e7d3fa-6372940-images-thumbs&ref=rim&n=33&w=200&h=200" },
+
+            { id: 42, name: "Rode NT1 Kit", brand: "Rode", category: "Pro audio", oldPrice: 299, price: 220, desc: "Studio condenser mic.", img: "https://avatars.mds.yandex.net/i?id=65d854d88c814c77d8e4526e7b57604c82aeaea0-12167578-images-thumbs&n=13" },
+            { id: 44, name: "Nikon NT1 Kit", brand: "Nikon", category: "Pro audio", oldPrice: 295, price: 275, desc: "Studio condenser mic.", img: "https://avatars.mds.yandex.net/i?id=14eb4e6e164df5d1f7fc6c21d45f964eac4f63db-4568202-images-thumbs&n=13" },
+            { id: 49, name: "Godox SL60W", brand: "Godox", category: "Lighting & Studio", oldPrice: 180, price: 129, desc: "LED video light.", img: "https://avatars.mds.yandex.net/i?id=381aba44690f13e715d612f82a553f20acec4a29-5228243-images-thumbs&n=13" },
+
+            // --- NEW 19 PRODUCTS ---
+            { id: 51, name: "Canon EOS R10", brand: "Canon", category: "Cameras", oldPrice: 1099, price: 899, desc: "Entry-level mirrorless.", img: "https://avatars.mds.yandex.net/i?id=1da4e0acdcbaf96a126288d02c6c70371d0411b3-3699759-images-thumbs&n=13" },
+            { id: 52, name: "Canon EOS R3", brand: "Canon", category: "Cameras", oldPrice: 5999, price: 5499, desc: "Sports flagship body.", img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500" },
+            { id: 53, name: "Sony ZV-E10", brand: "Sony", category: "Cameras", oldPrice: 799, price: 699, desc: "Vlogging camera.", img: "https://avatars.mds.yandex.net/i?id=2d6b0ecd8d6610fcb4937bd9136445be8aacd3e3-4893378-images-thumbs&n=13" },
+            { id: 54, name: "Sony A6400", brand: "Sony", category: "Cameras", oldPrice: 999, price: 849, desc: "Compact APS-C camera.", img: "https://avatars.mds.yandex.net/i?id=264938b8b018a97dd55085a7702af04e443b2ede-5876515-images-thumbs&n=13" },
+            { id: 55, name: "Nikon Z6 II", brand: "Nikon", category: "Cameras", oldPrice: 1999, price: 1799, desc: "All-rounder full-frame.", img: "https://avatars.mds.yandex.net/i?id=483d430c3fa23f572a448205419ea9bbfaa4858b-5877331-images-thumbs&n=13" },
+            { id: 56, name: "Fujifilm X-S20", brand: "Fujifilm", category: "Cameras", oldPrice: 1399, price: 1199, desc: "Hybrid photo/video camera.", img: "https://avatars.mds.yandex.net/i?id=3449a31f361f7cf868f26920b2ebf2a875791f59-9144733-images-thumbs&n=13" },
+            { id: 57, name: "DJI Mini 4 Pro", brand: "DJI", category: "Cameras", oldPrice: 999, price: 899, desc: "Lightweight drone.", img: "https://avatars.mds.yandex.net/i?id=44f1b7057fb3b296ea68e90736ff36fe2033aa87-5670319-images-thumbs&n=13" },
+            { id: 58, name: "Canon RF 85mm f/1.2", brand: "Canon", category: "Camera lenses", oldPrice: 2699, price: 2399, desc: "Portrait lens.", img: "https://avatars.mds.yandex.net/i?id=a25d14ae92f6fa138d9404029baab4ffe5d5d8d8-5257793-images-thumbs&n=13" },
+            { id: 59, name: "Sony 85mm f/1.4 GM", brand: "Sony", category: "Camera lenses", oldPrice: 1799, price: 1599, desc: "Sharp portrait lens.", img: "https://avatars.mds.yandex.net/i?id=cb5bc94664414615903c5e2a61c616d5e571b5fb-12752514-images-thumbs&n=13" },
+            { id: 60, name: "Nikon 70-200mm f/2.8", brand: "Nikon", category: "Camera lenses", oldPrice: 2499, price: 2199, desc: "Sports telephoto lens.", img: "https://avatars.mds.yandex.net/i?id=3cdeab4bb29bfff06420baa38ee2962559f9a8d9-13091684-images-thumbs&n=13" },
+            { id: 61, name: "Rode Wireless GO II", brand: "Rode", category: "Pro audio", oldPrice: 299, price: 249, desc: "Wireless mic system.", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=500" },
+            { id: 62, name: "Godox V1 Flash", brand: "Godox", category: "Lighting & Studio", oldPrice: 259, price: 199, desc: "Round head flash.", img: "https://avatars.mds.yandex.net/i?id=c050bb790f1cbbbca0f4465dd814c2907d83b3c201ce1268-12629451-images-thumbs&n=13" },
+            { id: 63, name: "Canon EOS M50 Mark II", brand: "Canon", category: "Cameras", oldPrice: 699, price: 599, desc: "Beginner vlog camera.", img: "https://avatars.mds.yandex.net/i?id=19049eee9081640d0a4a3ec58e5a68830cb75d0e-9106835-images-thumbs&n=13" },
+            { id: 64, name: "Sony FX30", brand: "Sony", category: "Cameras", oldPrice: 1799, price: 1599, desc: "Cinema line camera.", img: "https://avatars.mds.yandex.net/i?id=da7dd88e95ae325af38bb493374cf92bae9d0bbe-8282929-images-thumbs&n=13" },
+            { id: 65, name: "Nikon Z8", brand: "Nikon", category: "Cameras", oldPrice: 3999, price: 3699, desc: "Pro hybrid body.", img: "https://avatars.mds.yandex.net/i?id=6ed88211bb4f3cd542d8c1ccaccdc2bf06b2ae70-8965182-images-thumbs&n=13" },
+            { id: 66, name: "Sony 16-35mm GM", brand: "Sony", category: "Camera lenses", oldPrice: 2199, price: 1999, desc: "Wide zoom lens.", img: "https://avatars.mds.yandex.net/i?id=c3410f098d78d6cbe8589810ec3a11fa75c688ea-10700023-images-thumbs&n=13" },
+            { id: 67, name: "Canon RF 15-35mm", brand: "Canon", category: "Camera lenses", oldPrice: 2299, price: 2099, desc: "Ultra wide zoom lens.", img: "https://avatars.mds.yandex.net/i?id=3b5235d52d41333157c4c886410fd07ab9ac2a01-11387523-images-thumbs&n=13" },
+            { id: 68, name: "DJI Air 3", brand: "DJI", category: "Cameras", oldPrice: 1399, price: 1199, desc: "Dual camera drone.", img: "https://avatars.mds.yandex.net/i?id=bb678e0afbf22abc75abee1d8e98c01d666a2ffe-5318046-images-thumbs&n=13" },
+            { id: 69, name: "Godox AD200 Pro", brand: "Godox", category: "Lighting & Studio", oldPrice: 349, price: 299, desc: "Portable flash unit.", img: "https://avatars.mds.yandex.net/i?id=0664149765919a5d55c9a954b5eb37716f4b15ed-4567989-images-thumbs&n=13" }
+        ];
+        let cart = [];
+        let wishlist = [];
+
+        // 2. Navigation Control (Fix: Adding renderWishlist here)
+        function showPage(pageId) {
+            // Sare pages hide karo
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+            // Target page dikhao
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+
+            // Auto-render when switching
+            if (pageId === 'products-page') renderProducts(data);
+            if (pageId === 'wishlist-page') renderWishlist(); // Ye line wishlist load karegi
+            if (pageId === 'checkout-page') updateCheckoutSummary();
+        }
+
+        // 3. Render Store Products
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+
+            grid.innerHTML = items.map(item => {
+                const isWishlisted = wishlist.find(p => p.id === item.id);
+                return `
+            <div class="card">
+                <button class="wishlist-btn" onclick="toggleWishlist(${item.id})" style="color: ${isWishlisted ? 'var(--primary)' : 'white'}">
+                    ${isWishlisted ? '❤' : '♡'}
+                </button>
+                <img src="${item.img}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p>${item.brand} | ${item.category}</p>
+                <div class="price">$${item.price}</div>
+                <div style="display:flex; gap:10px; margin-top:15px;">
+    
+    <button class="btn" 
+        style="flex:1;" 
+        onclick="addToCart(${item.id})">
+        Add to Cart
+    </button>
+
+    <button class="btn"
+        style="
+            flex:1;
+            background:#222;
+            box-shadow:none;
+            border:1px solid rgba(255,255,255,0.08);
+        "
+        onclick="addToCompare(${item.id})">
+        Compare
+    </button>
+
+</div>
+            </div>
+        `;
+            }).join('');
+        }
+
+        // 4. Wishlist Logic (Add/Remove & Auto-Refresh)
+        function toggleWishlist(id) {
+            const item = data.find(p => p.id === id);
+            const index = wishlist.findIndex(p => p.id === id);
+
+            if (index === -1) {
+                wishlist.push(item);
+            } else {
+                wishlist.splice(index, 1);
+            }
+
+            updateWishlistUI();
+        }
+
+        function updateWishlistUI() {
+            // Counter update
+            document.getElementById('wishlist-count').innerText = wishlist.length;
+
+            // UI refresh (Store aur Wishlist dono jagah)
+            renderProducts(data);
+            renderWishlist();
+        }
+
+        function renderWishlist() {
+            const grid = document.getElementById('wishlist-grid');
+            if (!grid) return;
+
+            if (wishlist.length === 0) {
+                grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align:center; padding: 100px 20px;">
+                <h2 style="color: var(--text-dim);">Your Wishlist is Empty</h2>
+                <button class="btn" style="margin-top:20px;" onclick="showPage('products-page')">Go to Store</button>
+            </div>`;
+                return;
+            }
+
+            grid.innerHTML = wishlist.map(item => `
+        <div class="card">
+            <img src="${item.img}">
+            <h3>${item.name}</h3>
+            <p>${item.brand}</p>
+            <div class="price">$${item.price}</div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn"  onclick="addToCart(${item.id})">Move to Cart</button>
+                <button class="btn" style="background:#222; box-shadow:none;" onclick="toggleWishlist(${item.id})">Remove</button>
+            </div>
+        </div>
+    `).join('');
+        }
+
+        // 5. Cart Logic
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const item = data.find(p => p.id === id);
+            cart.push(item);
+            updateCartUI();
+
+            // Simple notification
+            const notification = document.createElement('div');
+            notification.innerText = "Added to Bag!";
+            notification.style = "position:fixed; bottom:20px; right:20px; background:var(--primary); padding:15px 25px; border-radius:10px; z-index:9999;";
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            document.getElementById('cart-count').innerText = cart.length;
+
+            cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+            <div>
+                <h4>${item.name}</h4>
+                <small>$${item.price}</small>
+            </div>
+            <button onclick="removeFromCart(${index})" style="background:none; border:none; color:var(--primary); cursor:pointer;">Remove</button>
+        </div>
+    `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').innerText = total.toLocaleString();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // 6. Search & Filters
+        function filterItems() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const brand = document.getElementById('brandFilter').value;
+            const cat = document.getElementById('categoryFilter').value;
+
+            const filtered = data.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(search);
+                const matchesBrand = brand === 'all' || item.brand === brand;
+                const matchesCat = cat === 'all' || item.category === cat;
+                return matchesSearch && matchesBrand && matchesCat;
+            });
+            renderProducts(filtered);
+        }
+
+        // 8. Geolocation
+        function getLocation() {
+            const status = document.getElementById('geo-status');
+            status.textContent = "Locating studio...";
+            navigator.geolocation.getCurrentPosition(
+                (pos) => status.textContent = `Studio located at ${pos.coords.latitude.toFixed(2)}°`,
+                () => status.textContent = "Location access denied."
+            );
+        }
+
+        // Initial Run
+        window.onload = () => {
+            renderProducts(data);
+        };
+
+        // CHECKOUT SUMMARY
+        function updateCheckoutSummary() {
+
+            const container = document.getElementById('checkout-items');
+
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+        <p style="color:var(--text-dim);">
+            Your cart is empty.
+        </p>
+    `;
+
+                document.getElementById('checkout-subtotal').innerText = 0;
+                document.getElementById('checkout-total').innerText = 0;
+
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        margin-bottom:18px;
+        padding-bottom:15px;
+        border-bottom:1px solid rgba(255,255,255,0.05);
+    ">
+        <div>
+            <h4>${item.name}</h4>
+            <small style="color:var(--text-dim);">
+                ${item.brand}
+            </small>
+        </div>
+
+        <strong>$${item.price}</strong>
+    </div>
+`).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            document.getElementById('checkout-subtotal').innerText =
+                total.toLocaleString();
+
+            document.getElementById('checkout-total').innerText =
+                total.toLocaleString();
+        }
+
+
+        // GUEST / ACCOUNT TOGGLE
+        function selectCheckout(type) {
+
+            const guestBtn = document.getElementById('guestBtn');
+            const accountBtn = document.getElementById('accountBtn');
+
+            if (type === 'guest') {
+
+                guestBtn.style.background = 'var(--primary)';
+                guestBtn.style.boxShadow = '0 4px 15px rgba(230,57,70,0.3)';
+
+                accountBtn.style.background = '#222';
+                accountBtn.style.boxShadow = 'none';
+
+            } else {
+
+                accountBtn.style.background = 'var(--primary)';
+                accountBtn.style.boxShadow = '0 4px 15px rgba(230,57,70,0.3)';
+
+                guestBtn.style.background = '#222';
+                guestBtn.style.boxShadow = 'none';
+            }
+        }
+
+
+        // PLACE ORDER
+        function placeOrder() {
+
+            if (cart.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+
+            alert("Order placed successfully!");
+
+            cart = [];
+
+            updateCartUI();
+            updateCheckoutSummary();
+        }
+
+
+        // COMPARISON SYSTEM
+        let compareItems = [];
+
+        function addToCompare(id) {
+
+            const item = data.find(p => p.id === id);
+
+            // duplicate avoid
+            if (compareItems.find(p => p.id === id)) {
+                alert("Already added for comparison.");
+                return;
+            }
+
+            // max 3 compare
+            if (compareItems.length >= 3) {
+                alert("Maximum 3 items allowed.");
+                return;
+            }
+
+            compareItems.push(item);
+
+            renderComparison();
+        }
+
+        function renderComparison() {
+
+            const area = document.getElementById('comparison-area');
+            const header = document.getElementById('comp-header');
+            const body = document.getElementById('comp-body');
+
+            if (compareItems.length < 2) {
+
+                area.style.display = 'none';
+                return;
+            }
+
+            area.style.display = 'block';
+
+            // HEADER
+            header.innerHTML = `
+        <th>Specs</th>
+        ${compareItems.map(item => `
+            <th>${item.name}</th>
+        `).join('')}
+    `;
+
+            // BODY
+            body.innerHTML = `
+        <tr>
+            <td>Brand</td>
+            ${compareItems.map(item => `
+                <td>${item.brand}</td>
+            `).join('')}
+        </tr>
+
+        <tr>
+            <td>Category</td>
+            ${compareItems.map(item => `
+                <td>${item.category}</td>
+            `).join('')}
+        </tr>
+
+        <tr>
+            <td>Price</td>
+            ${compareItems.map(item => `
+                <td>$${item.price}</td>
+            `).join('')}
+        </tr>
+    `;
+        }
+
+        function clearComparison() {
+
+            compareItems = [];
+
+            document.getElementById('comparison-area').style.display = 'none';
+        }
+        /* =========================
+        MARKETING FEATURES
+     ========================= */
+
+        let discount = 0;
+
+        // CLOSE PROMO BAR
+        function closePromoBar() {
+            document.getElementById('promo-bar').style.display = 'none';
+        }
+
+        // APPLY PROMO CODE
+        function applyPromoCode() {
+
+            const code =
+                document.getElementById('promo-input')
+                    .value
+                    .trim()
+                    .toUpperCase();
+
+            const message =
+                document.getElementById('promo-message');
+
+            if (code === "FOTO10") {
+
+                discount = 10;
+
+                message.innerText =
+                    "Promo code applied successfully! 10% OFF";
+
+            } else {
+
+                discount = 0;
+
+                message.innerText =
+                    "Invalid promo code.";
+
+            }
+
+            updateCheckoutSummary();
+        }
+
+        // UPDATED CHECKOUT SUMMARY
+        const oldUpdateCheckoutSummary = updateCheckoutSummary;
+
+        updateCheckoutSummary = function () {
+
+            const container =
+                document.getElementById('checkout-items');
+
+            if (!container) return;
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `
+            <p style="color:var(--text-dim);">
+                Your cart is empty.
+            </p>
+        `;
+
+                document.getElementById('checkout-subtotal').innerText = 0;
+                document.getElementById('checkout-total').innerText = 0;
+
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:18px;
+            padding-bottom:15px;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        ">
+            <div>
+                <h4>${item.name}</h4>
+                <small style="color:var(--text-dim);">
+                    ${item.brand}
+                </small>
+            </div>
+
+            <strong>$${item.price}</strong>
+        </div>
+    `).join('');
+
+            let subtotal =
+                cart.reduce((sum, item) => sum + item.price, 0);
+
+            let finalTotal = subtotal;
+
+            // DISCOUNT
+            if (discount > 0) {
+
+                finalTotal =
+                    subtotal - (subtotal * discount / 100);
+
+            }
+
+            document.getElementById('checkout-subtotal')
+                .innerText = subtotal.toLocaleString();
+
+            document.getElementById('checkout-total')
+                .innerText = finalTotal.toLocaleString();
+        }
+
+        // NEWSLETTER POPUP
+        setTimeout(() => {
+
+            const popup =
+                document.getElementById('newsletter-popup');
+
+            if (popup) {
+
+                popup.style.display = 'block';
+
+            }
+
+        }, 3000);
+
+        // CLOSE NEWSLETTER
+        function closeNewsletter() {
+
+            document.getElementById('newsletter-popup')
+                .style.display = 'none';
+        }
+
+        // SUBSCRIBE
+        function subscribeNewsletter() {
+
+            const email =
+                document.getElementById('newsletter-email')
+                    .value;
+
+            if (email === "") {
+
+                alert("Please enter email.");
+
+                return;
+            }
+
+            alert("Subscribed Successfully!");
+
+            closeNewsletter();
+        }
+
+    </script>
+    <!-- NEWSLETTER POPUP -->
+    <div id="newsletter-popup" style="
+    position:fixed;
+    bottom:30px;
+    left:30px;
+    width:350px;
+    background:rgba(18,18,18,0.97);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:30px;
+    z-index:5000;
+    backdrop-filter:blur(15px);
+">
+
+        <button onclick="closeNewsletter()" style="
+        position:absolute;
+        top:15px;
+        right:18px;
+        background:none;
+        border:none;
+        color:white;
+        cursor:pointer;
+        font-size:18px;
+    ">
+            ✕
+        </button>
+
+        <h2 style="
+        font-size:1.8rem;
+        margin-bottom:10px;
+    ">
+            GET 15% OFF
+        </h2>
+
+        <p style="
+        color:var(--text-dim);
+        margin-bottom:20px;
+        font-size:14px;
+    ">
+            Subscribe to receive exclusive camera deals and gear drops.
+        </p>
+
+        <div style="
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+    ">
+
+            <input type="email" placeholder="Email Address" id="newsletter-email">
+            <button class="btn" onclick="subscribeNewsletter()">
+                SUBSCRIBE NOW
